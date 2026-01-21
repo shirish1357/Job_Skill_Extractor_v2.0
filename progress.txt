@@ -1,0 +1,65 @@
+# Job Skill Extractor - Progress Tracking
+
+## Current Status: Phase 1 Complete - Ready for Phase 2
+
+---
+
+## Completed Tasks
+
+### Phase 1: Project Setup & Documentation
+- [x] Created project directory structure
+- [x] Created PRD.md with requirements
+- [x] Created progress.txt (this file)
+- [x] Created requirements.txt
+- [x] Created README.md with usage instructions
+
+### Phase 2: Data Pipeline
+- [x] data_collector.py - Kaggle dataset loading with kagglehub
+- [x] preprocessor.py - HTML removal, text normalization, deduplication
+
+### Phase 3: Rule-Based Extractor
+- [x] rule_based.py - spaCy PhraseMatcher implementation
+- [x] Skill taxonomy with 200+ skills categorized
+- [x] Experience and education pattern matching
+
+### Phase 4: EDA Notebook
+- [x] eda_and_modeling.ipynb - Full exploratory analysis notebook
+
+### Bonus: API & CLI
+- [x] api/main.py - FastAPI application with /extract endpoint
+- [x] main.py - CLI with demo, collect, preprocess, api commands
+
+---
+
+## Notes
+
+### Dataset Information
+- Source: Kaggle (arshkon/linkedin-job-postings)
+- Size: 33,000+ job postings
+- Key fields: job_id, title, description, company_name, location
+
+### Key Decisions
+- Using spaCy for rule-based extraction due to efficient PhraseMatcher
+- Using sentence-transformers for semantic skill matching (future)
+- FastAPI for web API due to async support and automatic docs
+
+### Skill Taxonomy Categories
+- Programming Languages (35+ languages)
+- Web Technologies (30+ frameworks/tools)
+- Databases (20+ systems)
+- Cloud & DevOps (30+ tools)
+- Data & ML (40+ tools/concepts)
+- Soft Skills (40+ skills)
+
+---
+
+## Issues & Blockers
+(None)
+
+---
+
+## Next Steps (Future Phases)
+1. Implement ML-based extraction with sentence-transformers
+2. Create comparison analysis between approaches
+3. Build frontend interface
+4. Deploy application

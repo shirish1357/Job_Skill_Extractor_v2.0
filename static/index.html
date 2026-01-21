@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GetAJob - Career Tools for Job Seekers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-light: #3b82f6;
+            --text: #0f172a;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --bg: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-muted: #f1f5f9;
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --warning: #d97706;
+            --warning-bg: #fffbeb;
+            --error: #dc2626;
+            --error-bg: #fef2f2;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 0 24px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-logo-icon svg {
+            width: 18px;
+            height: 18px;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+        }
+
+        .nav-link.active {
+            color: var(--accent);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: var(--bg-subtle);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-muted);
+            border-color: var(--border);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-subtle);
+            color: var(--text);
+        }
+
+        .btn-lg {
+            padding: 14px 28px;
+            font-size: 1rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            padding-top: 64px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Landing Page */
+        .hero {
+            padding: 80px 24px 100px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-subtle) 0%, var(--bg) 100%);
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--success);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 64px;
+            padding-top: 48px;
+            border-top: 1px solid var(--border);
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .hero-stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 24px;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero-stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
+
+        .feature-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-subtle);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .feature-link svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover .feature-link svg {
+            transform: translateX(4px);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 24px;
+            background: var(--bg-subtle);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0 auto 20px;
+        }
+
+        .step-card h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 24px;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--primary);
+            border-radius: var(--radius-xl);
+            padding: 64px;
+            text-align: center;
+        }
+
+        .cta-container h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .cta-container p {
+            color: var(--text-muted);
+            font-size: 1.125rem;
+            margin-bottom: 32px;
+        }
+
+        .cta-container .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .cta-container .btn-primary:hover {
+            background: var(--bg-subtle);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 48px 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-logo {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .footer-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Tool Pages */
+        .tool-page {
+            padding: 40px 24px;
+            min-height: calc(100vh - 64px);
+            background: var(--bg-subtle);
+        }
+
+        .tool-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tool-header {
+            margin-bottom: 32px;
+        }
+
+        .tool-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tool-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title svg {
+            width: 18px;
+            height: 18px;
+            color: var(--text-secondary);
+        }
+
+        textarea {
+            width: 100%;
+            height: 280px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.9375rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .method-toggle {
+            display: flex;
+            background: var(--bg-muted);
+            border-radius: var(--radius);
+            padding: 4px;
+        }
+
+        .method-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .method-btn.active {
+            background: var(--bg);
+            color: var(--text);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .method-btn:hover:not(.active) {
+            color: var(--text);
+        }
+
+        /* Results */
+        .results-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .results-placeholder svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .results-placeholder p {
+            font-size: 0.9375rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: var(--bg-subtle);
+            padding: 16px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .results-section {
+            margin-bottom: 24px;
+        }
+
+        .results-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .results-section h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .skill-tag.hard {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .skill-tag.soft {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .skill-tag.exp {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .skill-tag.edu {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .skill-tag.matched {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .skill-tag.missing {
+            background: var(--error-bg);
+            color: var(--error);
+        }
+
+        /* Gap Analysis Specific */
+        .gap-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .gap-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .gap-input-section h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .gap-textarea {
+            height: 220px;
+        }
+
+        .match-score-card {
+            background: var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            text-align: center;
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .match-score-value {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .match-score-label {
+            font-size: 0.875rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            border-radius: 100px;
+            transition: width 0.5s ease-out;
+        }
+
+        .coverage-grid {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 20px;
+        }
+
+        .coverage-stat {
+            text-align: center;
+        }
+
+        .coverage-value {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .coverage-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        .gap-results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .gap-results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .gap-results-section {
+            background: var(--bg-subtle);
+            padding: 20px;
+            border-radius: var(--radius);
+        }
+
+        .gap-section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .gap-section-header svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .gap-section-header.matched {
+            color: var(--success);
+        }
+
+        .gap-section-header.missing {
+            color: var(--error);
+        }
+
+        .gap-skill-group {
+            margin-bottom: 12px;
+        }
+
+        .gap-skill-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .gap-skill-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Error State */
+        .error-message {
+            background: var(--error-bg);
+            color: var(--error);
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .nav-cta .btn-ghost {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" data-page="landing">
+                <div class="nav-logo-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                GetAJob
+            </a>
+            <div class="nav-links">
+                <span class="nav-link" data-page="landing">Home</span>
+                <span class="nav-link" data-page="extract">Extract Skills</span>
+                <span class="nav-link" data-page="gap">Gap Analysis</span>
+            </div>
+            <div class="nav-cta">
+                <button class="btn btn-primary" data-page="extract">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <div class="page active" id="landing-page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Free career tools for job seekers
+                </div>
+                <h1>Land your <span>dream job</span> with confidence</h1>
+                <p class="hero-subtitle">
+                    Understand exactly what skills employers want and identify gaps in your profile.
+                    Make data-driven decisions about your career development.
+                </p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary btn-lg" data-page="extract">
+                        Extract Skills
+                        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </button>
+                    <button class="btn btn-secondary btn-lg" data-page="gap">
+                        Gap Analysis
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">500+</div>
+                        <div class="hero-stat-label">Skills Recognized</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">2</div>
+                        <div class="hero-stat-label">Analysis Methods</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">Free</div>
+                        <div class="hero-stat-label">No Account Required</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="features-container">
+                <div class="section-header">
+                    <div class="section-label">Tools</div>
+                    <h2 class="section-title">Everything you need to prepare</h2>
+                    <p class="section-subtitle">
+                        Our tools help you understand job requirements and measure your readiness for any position.
+                    </p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card" data-page="extract">
+                        <div class="feature-icon">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                            </svg>
+                        </div>
+                        <h3>Extract Skills</h3>
+                        <p>
+                            Paste any job description and instantly see all required hard skills, soft skills,
+                            experience levels, and education requirements organized in a clear format.
+                        </p>
+                        <span class="feature-link">
+                            Try it now
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="feature-card" data-page="gap">
+                        <div class="feature-icon">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <h3>Gap Analysis</h3>
+                        <p>
+                            Compare your resume against any job posting. Get a match score and see exactly which
+                            skills you have and which ones you need to develop.
+                        </p>
+                        <span class="feature-link">
+                            Try it now
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <div class="features-container">
+                <div class="section-header">
+                    <div class="section-label">How it works</div>
+                    <h2 class="section-title">Simple, fast, and accurate</h2>
+                    <p class="section-subtitle">
+                        Get actionable insights in seconds with our intelligent analysis tools.
+                    </p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Paste your content</h3>
+                        <p>Copy and paste job descriptions, your resume, or any career-related text into our tools.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Choose analysis method</h3>
+                        <p>Select between rule-based extraction for speed or ML-based for deeper semantic understanding.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Get clear results</h3>
+                        <p>Review organized skill lists, match scores, and specific recommendations for improvement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-container">
+                <h2>Ready to level up your job search?</h2>
+                <p>Start analyzing job descriptions and identifying skill gaps today.</p>
+                <button class="btn btn-primary btn-lg" data-page="extract">
+                    Get Started Free
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-logo">GetAJob</div>
+                <div class="footer-text">Career tools for job seekers</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Extract Skills Page -->
+    <div class="page" id="extract-page">
+        <div class="tool-page">
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>Extract Skills</h1>
+                    <p>Paste a job description to extract all required skills, experience, and education requirements.</p>
+                </div>
+                <div class="tool-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                                Job Description
+                            </div>
+                        </div>
+                        <textarea id="jobDescription" placeholder="Paste a job description here...
+
+Example:
+Senior Software Engineer
+
+Requirements:
+- 5+ years of experience in software development
+- Strong proficiency in Python and JavaScript
+- Experience with React and Node.js
+- Knowledge of SQL and NoSQL databases
+- Bachelor's degree in Computer Science
+
+Soft Skills:
+- Excellent communication skills
+- Strong problem-solving abilities
+- Team player"></textarea>
+                        <div class="controls">
+                            <div class="method-toggle">
+                                <button class="method-btn active" data-method="rule">Rule-Based</button>
+                                <button class="method-btn" data-method="ml">ML-Based</button>
+                            </div>
+                            <button class="btn btn-primary" id="extractBtn">Extract Skills</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                                </svg>
+                                Results
+                            </div>
+                        </div>
+                        <div id="extractResults">
+                            <div class="results-placeholder">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                                <p>Enter a job description and click "Extract Skills" to analyze</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gap Analysis Page -->
+    <div class="page" id="gap-page">
+        <div class="tool-page">
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>Gap Analysis</h1>
+                    <p>Compare your resume against a job posting to see how well you match and what skills to develop.</p>
+                </div>
+                <div class="card" style="margin-bottom: 24px;">
+                    <div class="gap-inputs">
+                        <div class="gap-input-section">
+                            <h3>Your Resume</h3>
+                            <textarea id="resumeText" class="gap-textarea" placeholder="Paste your resume here...
+
+Example:
+John Doe - Software Engineer
+
+Skills:
+- Python, JavaScript, React
+- PostgreSQL, MongoDB
+- AWS, Docker
+
+Experience:
+- 4 years of software development
+- Built RESTful APIs
+
+Soft Skills:
+- Communication, teamwork
+- Problem-solving"></textarea>
+                        </div>
+                        <div class="gap-input-section">
+                            <h3>Job Posting</h3>
+                            <textarea id="jobText" class="gap-textarea" placeholder="Paste the job posting here...
+
+Example:
+Senior Software Engineer
+
+Requirements:
+- 5+ years of experience
+- Python, JavaScript, TypeScript
+- React, Node.js
+- PostgreSQL, Redis
+- Docker, Kubernetes
+- AWS or GCP
+
+Soft Skills:
+- Strong communication
+- Leadership experience"></textarea>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <div class="method-toggle">
+                            <button class="method-btn active" data-method="rule" data-for="gap">Rule-Based</button>
+                            <button class="method-btn" data-method="ml" data-for="gap">ML-Based</button>
+                        </div>
+                        <button class="btn btn-primary" id="analyzeGapBtn">Analyze Gap</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                            Analysis Results
+                        </div>
+                    </div>
+                    <div id="gapResults">
+                        <div class="results-placeholder">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                            <p>Paste your resume and a job posting, then click "Analyze Gap" to see your match score</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('[data-page]');
+
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active');
+                if (page.id === `${pageId}-page`) {
+                    page.classList.add('active');
+                }
+            });
+            navLinks.forEach(link => {
+                if (link.classList.contains('nav-link')) {
+                    link.classList.remove('active');
+                    if (link.dataset.page === pageId) {
+                        link.classList.add('active');
+                    }
+                }
+            });
+            window.scrollTo(0, 0);
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage(link.dataset.page);
+            });
+        });
+
+        // Extract Skills
+        const extractTextarea = document.getElementById('jobDescription');
+        const extractBtn = document.getElementById('extractBtn');
+        const extractResults = document.getElementById('extractResults');
+        const extractMethodBtns = document.querySelectorAll('.method-btn:not([data-for="gap"])');
+
+        let selectedExtractMethod = 'rule';
+
+        extractMethodBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                extractMethodBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedExtractMethod = btn.dataset.method;
+            });
+        });
+
+        extractBtn.addEventListener('click', async () => {
+            const description = extractTextarea.value.trim();
+
+            if (!description) {
+                extractResults.innerHTML = '<div class="error-message">Please enter a job description</div>';
+                return;
+            }
+
+            extractBtn.disabled = true;
+            extractResults.innerHTML = '<div class="loading"><div class="loading-spinner"></div><p>Extracting skills...</p></div>';
+
+            try {
+                const response = await fetch('/extract', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ description, method: selectedExtractMethod })
+                });
+
+                if (!response.ok) throw new Error('Extraction failed');
+                const data = await response.json();
+                displayExtractResults(data);
+            } catch (error) {
+                extractResults.innerHTML = `<div class="error-message">Error: ${error.message}</div>`;
+            } finally {
+                extractBtn.disabled = false;
+            }
+        });
+
+        function displayExtractResults(data) {
+            const totalSkills = data.hard_skills.length + data.soft_skills.length;
+
+            let html = `
+                <div class="animate-in">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">${data.hard_skills.length}</div>
+                            <div class="stat-label">Hard Skills</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${data.soft_skills.length}</div>
+                            <div class="stat-label">Soft Skills</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${data.experience.length}</div>
+                            <div class="stat-label">Experience</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${data.education.length}</div>
+                            <div class="stat-label">Education</div>
+                        </div>
+                    </div>
+            `;
+
+            if (data.hard_skills.length > 0) {
+                html += `
+                    <div class="results-section">
+                        <h3>Hard Skills (${data.hard_skills.length})</h3>
+                        <div class="skill-tags">
+                            ${data.hard_skills.map(s => `<span class="skill-tag hard">${s}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (data.soft_skills.length > 0) {
+                html += `
+                    <div class="results-section">
+                        <h3>Soft Skills (${data.soft_skills.length})</h3>
+                        <div class="skill-tags">
+                            ${data.soft_skills.map(s => `<span class="skill-tag soft">${s}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (data.experience.length > 0) {
+                html += `
+                    <div class="results-section">
+                        <h3>Experience Requirements (${data.experience.length})</h3>
+                        <div class="skill-tags">
+                            ${data.experience.map(s => `<span class="skill-tag exp">${s}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (data.education.length > 0) {
+                html += `
+                    <div class="results-section">
+                        <h3>Education Requirements (${data.education.length})</h3>
+                        <div class="skill-tags">
+                            ${data.education.map(s => `<span class="skill-tag edu">${s}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (totalSkills === 0 && data.experience.length === 0 && data.education.length === 0) {
+                html += '<div class="results-placeholder"><p>No skills or requirements found in the text</p></div>';
+            }
+
+            html += '</div>';
+            extractResults.innerHTML = html;
+        }
+
+        // Gap Analysis
+        const resumeTextarea = document.getElementById('resumeText');
+        const jobTextarea = document.getElementById('jobText');
+        const analyzeGapBtn = document.getElementById('analyzeGapBtn');
+        const gapResults = document.getElementById('gapResults');
+        const gapMethodBtns = document.querySelectorAll('.method-btn[data-for="gap"]');
+
+        let selectedGapMethod = 'rule';
+
+        gapMethodBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                gapMethodBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedGapMethod = btn.dataset.method;
+            });
+        });
+
+        analyzeGapBtn.addEventListener('click', async () => {
+            const resumeText = resumeTextarea.value.trim();
+            const jobText = jobTextarea.value.trim();
+
+            if (!resumeText || !jobText) {
+                gapResults.innerHTML = '<div class="error-message">Please enter both your resume and a job posting</div>';
+                return;
+            }
+
+            analyzeGapBtn.disabled = true;
+            gapResults.innerHTML = '<div class="loading"><div class="loading-spinner"></div><p>Analyzing skill gap...</p></div>';
+
+            try {
+                const response = await fetch('/analyze-gap', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        resume_description: resumeText,
+                        job_description: jobText,
+                        method: selectedGapMethod
+                    })
+                });
+
+                if (!response.ok) throw new Error('Gap analysis failed');
+                const data = await response.json();
+                displayGapResults(data);
+            } catch (error) {
+                gapResults.innerHTML = `<div class="error-message">Error: ${error.message}</div>`;
+            } finally {
+                analyzeGapBtn.disabled = false;
+            }
+        });
+
+        function displayGapResults(data) {
+            const matchedTotal = data.matched_hard_skills.length + data.matched_soft_skills.length;
+            const missingTotal = data.missing_hard_skills.length + data.missing_soft_skills.length;
+
+            let html = `
+                <div class="animate-in">
+                    <div class="match-score-card">
+                        <div class="match-score-value">${data.match_percentage}%</div>
+                        <div class="match-score-label">Match Score</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${data.match_percentage}%"></div>
+                        </div>
+                        <div class="coverage-grid">
+                            <div class="coverage-stat">
+                                <div class="coverage-value">${data.matched_hard_skills.length}/${data.job_skills.hard_skills.length}</div>
+                                <div class="coverage-label">Hard Skills (${data.hard_skill_coverage}%)</div>
+                            </div>
+                            <div class="coverage-stat">
+                                <div class="coverage-value">${data.matched_soft_skills.length}/${data.job_skills.soft_skills.length}</div>
+                                <div class="coverage-label">Soft Skills (${data.soft_skill_coverage}%)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gap-results-grid">
+                        <div class="gap-results-section">
+                            <div class="gap-section-header matched">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                Matched Skills (${matchedTotal})
+                            </div>
+                            ${data.matched_hard_skills.length > 0 ? `
+                                <div class="gap-skill-group">
+                                    <div class="gap-skill-label">Hard Skills</div>
+                                    <div class="skill-tags">
+                                        ${data.matched_hard_skills.map(s => `<span class="skill-tag matched">${s}</span>`).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                            ${data.matched_soft_skills.length > 0 ? `
+                                <div class="gap-skill-group">
+                                    <div class="gap-skill-label">Soft Skills</div>
+                                    <div class="skill-tags">
+                                        ${data.matched_soft_skills.map(s => `<span class="skill-tag matched">${s}</span>`).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                            ${matchedTotal === 0 ? '<p style="color: var(--text-muted); font-size: 0.875rem;">No matching skills found</p>' : ''}
+                        </div>
+
+                        <div class="gap-results-section">
+                            <div class="gap-section-header missing">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                                Skills to Develop (${missingTotal})
+                            </div>
+                            ${data.missing_hard_skills.length > 0 ? `
+                                <div class="gap-skill-group">
+                                    <div class="gap-skill-label">Hard Skills</div>
+                                    <div class="skill-tags">
+                                        ${data.missing_hard_skills.map(s => `<span class="skill-tag missing">${s}</span>`).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                            ${data.missing_soft_skills.length > 0 ? `
+                                <div class="gap-skill-group">
+                                    <div class="gap-skill-label">Soft Skills</div>
+                                    <div class="skill-tags">
+                                        ${data.missing_soft_skills.map(s => `<span class="skill-tag missing">${s}</span>`).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                            ${missingTotal === 0 ? '<p style="color: var(--success); font-size: 0.875rem;">You have all the required skills!</p>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            gapResults.innerHTML = html;
+        }
+
+        // Initialize active nav link
+        document.querySelector('.nav-link[data-page="landing"]').classList.add('active');
+    </script>
+</body>
+</html>
